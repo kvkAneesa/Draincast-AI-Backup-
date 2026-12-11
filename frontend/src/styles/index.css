@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3666da;
+    outline-offset: 3px;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #e2faff url('./watercolor.svg') center / 100% 100% no-repeat fixed;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    color: #1c274f;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .dc-command {
+    background-color: #040609;
+    background-image:
+      radial-gradient(ellipse 72% 56% at 14% 11%, transparent 45%, #102a40a6 64%, #245d82 74%, #10293d80 83%, transparent 91%),
+      radial-gradient(ellipse 66% 54% at 76% 80%, transparent 62%, #101e31 79%, #183348 86%, transparent 99%),
+      linear-gradient(155deg, #030405 12%, #0b1421 44%, #030507 83%);
+    background-size: 100% 100vh;
+    background-attachment: fixed;
+  }
+
+  @media (hover: none) {
+    .dc-command {
+      background-attachment: scroll;
+      background-size: 100% 100%;
+    }
+  }
+
+  .dc-intro {
+    @apply bg-white border border-slate-200/90 shadow-card;
+  }
+
+  .dc-login .dc-input {
+    @apply py-3;
+  }
+
+  .dc-card {
+    @apply bg-white border border-slate-200/90 rounded-[1.25rem] shadow-card;
+  }
+
+  .dc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#77aaee] bg-white px-4 py-2 text-sm font-semibold text-[#273d81] shadow-sm transition-colors hover:border-[#3666da] hover:text-[#2d53c8] focus:outline-none focus:ring-2 focus:ring-[#3666da]/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .dc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[#1c274f] shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3666da]/30 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .dc-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#DC4545] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#B93535] focus:outline-none focus:ring-2 focus:ring-[#DC4545]/40 disabled:opacity-50;
+  }
+
+  .dc-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-[#1c274f] placeholder:text-slate-500 focus:border-[#3666da] focus:outline-none focus:ring-2 focus:ring-[#3666da]/20;
+  }
+
+  .dc-label {
+    @apply block text-sm font-medium text-slate-600 mb-1.5;
+  }
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.14);
+}
+
+/* Native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(16, 42, 67, 0.55);
+  backdrop-filter: blur(2px);
+}

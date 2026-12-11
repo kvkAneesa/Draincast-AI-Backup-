@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" preserveAspectRatio="none">
+  <defs>
+    <filter id="wash" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="5" seed="13" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="155" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="blue">
+      <stop stop-color="#75d6ff" stop-opacity=".52"/>
+      <stop offset=".64" stop-color="#a4eaff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#c3f4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#f9ffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="1000" fill="#e2faff"/>
+  <g filter="url(#wash)">
+    <g fill="url(#blue)">
+      <ellipse cx="1220" cy="90" rx="500" ry="490"/>
+      <ellipse cx="1430" cy="720" rx="445" ry="630"/>
+      <ellipse cx="295" cy="990" rx="460" ry="370"/>
+      <ellipse cx="24" cy="10" rx="350" ry="280"/>
+      <ellipse cx="65" cy="560" rx="290" ry="460"/>
+    </g>
+    <g fill="#7fd9ff" opacity=".17">
+      <path d="M1010 -90 Q1270 15 1120 230 T1370 540 L1570 590 V-90Z"/>
+      <path d="M1280 -70 Q1130 140 1250 250 T1490 90 V-70Z"/>
+      <path d="M950 1100 Q1050 880 1240 910 T1520 580 V1100Z"/>
+      <path d="M-90 610 Q215 750 195 910 T600 1080 H-90Z"/>
+    </g>
+    <ellipse fill="url(#light)" cx="660" cy="480" rx="850" ry="665"/>
+    <ellipse fill="url(#light)" cx="710" cy="580" rx="610" ry="445"/>
+  </g>
+</svg>

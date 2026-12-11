@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: draincast-ai-backend
+    env: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_IN_MEMORY_DB
+        value: "false"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: draincast-ai-intelligence
+          property: hostport
+      - key: AI_SERVICE_TIMEOUT_MS
+        value: "12000"
+      - key: WEATHER_API_KEY
+        sync: false
+      - key: WEATHER_API_BASE_URL
+        value: https://api.weatherapi.com/v1
+      - key: WEATHER_DEFAULT_QUERY
+        value: 12.9716,77.5946
+      - key: WEATHER_CACHE_TTL_MS
+        value: "300000"
+      - key: ENABLE_DEMO_MODE
+        value: "false"
+
+  - type: web
+    name: draincast-ai-intelligence
+    env: python
+    rootDir: ai-service
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AI_ENV
+        value: production
+      - key: AI_CORS_ORIGINS
+        sync: false
+      - key: EXTERNAL_AI_API_KEY
+        sync: false
+      - key: EXTERNAL_AI_PROVIDER
+        value: none
+      - key: EXTERNAL_AI_BASE_URL
+        sync: false
+      - key: EXTERNAL_AI_MODEL
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: VISION_MODEL_PATH
+        sync: false
